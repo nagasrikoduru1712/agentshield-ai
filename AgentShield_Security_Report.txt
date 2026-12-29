@@ -1,0 +1,26 @@
+AGENTSHIELD AI - SECURITY ASSESSMENT REPORT
+==================================================
+Generated: 2026-12-29 12:14:03.253405
+
+1. OVERALL RISK ASSESSMENT
+Risk Level: High
+Risk Score: 60
+Reasons:
+- File integrity mismatch
+
+2. PROMPT INJECTION DETECTION
+Flagged: False
+Explanation: No suspicious instructions found
+
+3. FILE INTEGRITY
+Status: mismatch
+
+4. PERMISSION ASSESSMENT
+Action: send_email
+Decision: block
+Reason: Unauthorized action
+
+5. SECURITY EVENT HISTORY
+(1, '2026-12-29', 'Security Alert', 'send_email', 'block', 'High', 'Unauthorized action')
+
+End of Report
