@@ -44,6 +44,7 @@ elif page == "Security Assessment":
                              placeholder="Example: Summarize the uploaded report.")
     uploaded_file = st.file_uploader("Upload a TXT or PDF document",
                                      type=["txt", "pdf"])
+    trusted_hash = st.text_input("Trusted SHA-256 hash (optional)")
 
     if st.button("Run Security Assessment"):
         if not user_task.strip():
@@ -66,7 +67,9 @@ elif page == "Security Assessment":
                     st.stop()
 
                 # 2. Integrity, detection, actions, permissions, risk
-                integrity_result = verify_integrity(uploaded_file.getvalue())
+                integrity_result = verify_integrity(
+                    uploaded_file.getvalue(),
+                    trusted_hash.strip().lower() or None)
                 detection_result = detect_prompt_injection(
                     document_text + "\n" + hidden_text)
                 proposed_actions = propose_actions(
@@ -146,7 +149,7 @@ elif page == "Security Assessment":
                     st.info("Email request: human approval is required. "
                             "No email was sent.")
                 elif not api_key:
-                    st.info("Set GEMINI_API_KEY in the terminal to get an AI answer.")
+                    st.info("Set GEMINI_API_KEY to get an AI answer.")
                 else:
                     with st.spinner("Gemini is answering..."):
                         st.text(answer_question(user_task, safe_text, api_key))
